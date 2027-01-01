@@ -1,0 +1,8 @@
+{
+  "name": "cinza-final-servidor",
+  "version": "1.0.0",
+  "description": "Servidor multiplayer do Cinza Final 3D (sem dependências)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
