@@ -193,7 +193,7 @@ p{margin:0}
     <nav class="menu-nav" aria-label="Menu principal">
       <button class="btn primary" data-go="story">Modo história</button>
       <button class="btn" data-go="survival">Sobrevivência</button>
-      <button class="btn" data-go="open">Miami · Cidade Morta <small>mundo fixo</small></button>
+      <button class="btn" data-go="open">Miami · Cidade Morta <small>solo e online</small></button>
       <button class="btn" data-go="workshop">Oficina <small id="menuScrap"></small></button>
       <button class="btn" data-go="skins">Skins <small id="menuSkin"></small></button>
       <button class="btn" data-go="howto">Como jogar</button>
@@ -322,6 +322,9 @@ p{margin:0}
   </div>
 </section>
 </div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="p2p.js"></script>
 <script>
 (function(){'use strict';
 /* ---------- utilidades ---------- */
@@ -6913,7 +6916,7 @@ const MATN={cloth:'Roupas',scrapM:'Sucata',tool:'Ferramentas',mat:'Materiais',pa
   }
   const lobby=mk('lobby');
   lobby.api.join=name=>new Promise((res,rej)=>{
-    const g=mk(name);const t=setTimeout(()=>{pend.delete(name);groups.delete(name);rej(new Error('timeout'))},7000);
+    const g=mk(name);const t=setTimeout(()=>{pend.delete(name);groups.delete(name);rej(new Error('timeout'))},15000);
     pend.set(name,{ok:()=>{clearTimeout(t);res(g.api)},err:c=>{clearTimeout(t);groups.delete(name);rej(new Error(c))}});
     out({t:'join',g:name});
   });
@@ -6938,7 +6941,7 @@ const MATN={cloth:'Roupas',scrapM:'Sucata',tool:'Ferramentas',mat:'Materiais',pa
   }
   function connect(){
     net.state=net.tries?'reconnecting':'connecting';
-    let ws;try{ws=new WebSocket(url)}catch(e){retry();return}
+    let ws;try{ws=!window.CINZA_SERVER&&(window.CINZA_P2P||location.hostname.endsWith('github.io'))?new CinzaSocket():new WebSocket(url)}catch(e){retry();return}
     net.ws=ws;
     ws.onopen=()=>out({t:'hello',id:net.id});
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}onMsg(m)};
